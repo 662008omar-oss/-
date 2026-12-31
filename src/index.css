@@ -1,0 +1,326 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-void: #030102;
+  --color-neon-crimson: #ff1e38;
+  --color-crimson: #ef4444;
+  --color-blood: #7f1d1d;
+  --color-abyss: #3b070c;
+  --font-display: "Archivo", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Cairo", system-ui, sans-serif;
+  --font-ar: "Cairo", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --bg-void: #030102;
+  --surface-glass: rgba(14, 3, 5, 0.72);
+  --border-crimson: rgba(255, 42, 60, 0.22);
+  --accent-neon: #ff1e38;
+  --accent-red: #ef4444;
+  --blood-glow: #7f1d1d;
+  --blood-deep: #3b070c;
+  --text-main: #f9fafb;
+  --text-muted: #a1a1aa;
+}
+
+html {
+  background-color: var(--bg-void);
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+body {
+  background-color: var(--bg-void);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+@media (pointer: fine) {
+  body.has-custom-cursor,
+  body.has-custom-cursor a,
+  body.has-custom-cursor button,
+  body.has-custom-cursor select,
+  body.has-custom-cursor input {
+    cursor: none !important;
+  }
+}
+
+.font-display-wide {
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 122;
+}
+
+.font-hud {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.font-ar {
+  font-family: var(--font-ar);
+}
+
+/* Elevated obsidian glass (zero backdrop-filter over active WebGL canvas inside heavy cards) */
+.slab-glass {
+  background: linear-gradient(
+    145deg,
+    rgba(22, 5, 8, 0.86) 0%,
+    rgba(10, 2, 4, 0.9) 100%
+  );
+  border: 1px solid rgba(255, 42, 60, 0.24);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 42, 60, 0.16),
+    0 24px 64px -24px rgba(0, 0, 0, 0.92);
+}
+
+.hud-pill {
+  background: rgba(14, 3, 5, 0.88);
+  border: 1px solid rgba(255, 42, 60, 0.26);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 42, 60, 0.18),
+    0 12px 40px -12px rgba(59, 7, 12, 0.85);
+}
+
+/* Film grain overlay */
+.noise-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  opacity: 0.045;
+}
+
+/* Ambient scanlines */
+.scanlines-overlay {
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(255, 30, 56, 0.03) 0px,
+    rgba(255, 30, 56, 0.03) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+}
+
+/* Pauseable keyframe animations */
+@keyframes hud-bar-wave {
+  0%,
+  100% {
+    transform: scaleY(0.32);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes hud-sweep {
+  0% {
+    transform: translateX(-110%);
+  }
+  100% {
+    transform: translateX(260%);
+  }
+}
+
+@keyframes hud-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes spark-rise {
+  0% {
+    transform: translate3d(0, 8px, 0) scale(0.7);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--spark-dx, 14px), -96px, 0) scale(0.15);
+    opacity: 0;
+  }
+}
+
+@keyframes orbit-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbit-spin-rev {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes halo-breathe {
+  0%,
+  100% {
+    opacity: 0.48;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes cyber-scan-down {
+  0% {
+    transform: translateY(-20%);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.95;
+  }
+  88% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateY(120%);
+    opacity: 0;
+  }
+}
+
+@keyframes kinetic-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes laser-streak {
+  0% {
+    transform: translateX(-100%) scaleY(1);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateX(120%) scaleY(1.2);
+    opacity: 0;
+  }
+}
+
+.anim-bar-wave {
+  transform-origin: bottom center;
+  animation: hud-bar-wave var(--bar-dur, 1.8s) ease-in-out var(--bar-del, 0s) infinite;
+}
+
+.anim-hud-sweep {
+  animation: hud-sweep 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.anim-hud-blink {
+  animation: hud-blink 1s steps(1) infinite;
+}
+
+.anim-spark {
+  animation: spark-rise var(--spark-dur, 3.6s) ease-out var(--spark-del, 0s) infinite;
+}
+
+.anim-orbit {
+  animation: orbit-spin 18s linear infinite;
+}
+
+.anim-orbit-rev {
+  animation: orbit-spin-rev 26s linear infinite;
+}
+
+.anim-halo {
+  animation: halo-breathe 4.4s ease-in-out infinite;
+}
+
+.anim-cyber-scan {
+  animation: cyber-scan-down 2.8s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+.anim-marquee {
+  display: flex;
+  width: max-content;
+  animation: kinetic-marquee 20s linear infinite;
+}
+
+.anim-laser-streak {
+  animation: laser-streak var(--streak-dur, 4.8s) cubic-bezier(0.4, 0, 0.2, 1) var(--streak-del, 0s) infinite;
+}
+
+.fx-lite .anim-spark,
+.fx-lite .anim-orbit,
+.fx-lite .anim-orbit-rev,
+.fx-lite .anim-halo,
+.fx-lite .anim-cyber-scan,
+.fx-lite .anim-marquee,
+.fx-lite .anim-laser-streak,
+.fx-lite .scanlines-overlay,
+.fx-lite .noise-overlay {
+  opacity: 0 !important;
+  animation: none !important;
+}
+
+.preview-paused .anim-bar-wave,
+.preview-paused .anim-hud-sweep,
+.preview-paused .anim-hud-blink {
+  animation-play-state: paused !important;
+}
+
+/* Magnetic button glowing edge sweep */
+.btn-edge-sweep {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-edge-sweep::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.34) 50%,
+    transparent 80%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.btn-edge-sweep:hover::after {
+  transform: translateX(120%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-bar-wave,
+  .anim-hud-sweep,
+  .anim-hud-blink,
+  .anim-spark,
+  .anim-orbit,
+  .anim-orbit-rev,
+  .anim-halo,
+  .anim-cyber-scan,
+  .anim-marquee,
+  .anim-laser-streak {
+    animation: none !important;
+  }
+}
